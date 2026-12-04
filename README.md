@@ -1,5 +1,7 @@
 # Video Game Library Backend
 
+[![CI](https://github.com/fransolerc/videogame-library-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/fransolerc/videogame-library-backend/actions/workflows/ci.yml)
+
 REST API for a video game library application, built with **Hexagonal Architecture**. It fetches game data in real time from the [IGDB API](https://api-docs.igdb.com/) and stores users and their libraries in a local database.
 
 The frontend lives in a separate repository: [videogame-library-frontend](https://github.com/fransolerc/videogame-library-frontend) (Angular).
