@@ -2,7 +2,7 @@
 
 REST API for a video game library application, built with **Hexagonal Architecture**. It fetches game data in real time from the [IGDB API](https://api-docs.igdb.com/) and stores users and their libraries in a local database.
 
-The frontend lives in a separate repository (Angular).
+The frontend lives in a separate repository: [videogame-library-frontend](https://github.com/fransolerc/videogame-library-frontend) (Angular).
 
 ---
 
@@ -74,6 +74,11 @@ mvn spring-boot:run
 The application starts at `http://localhost:8080`.
 
 ---
+## Frontend
+
+The web client is [videogame-library-frontend](https://github.com/fransolerc/videogame-library-frontend). To run the full stack, start this backend first (it listens on `http://localhost:8080`), then follow the frontend's *Getting started*. If the frontend runs on an origin other than `http://localhost:4200`, add it to `CORS_ALLOWED_ORIGINS`.
+
+Any change to `openapi.yaml` can break the client, so keep both repositories in sync.
 
 ## API
 
@@ -151,5 +156,9 @@ com.proyecto
 
 The dependency direction is `infrastructure → application → domain`. There are pragmatic deviations:
 
+
 - Some domain records carry Jackson annotations (`Game`, `Artwork`, `PlatformType`).
 - `UserService` depends directly on `JwtTokenProvider` and Spring Security's `AuthenticationManager`.
+## License
+
+[MIT](LICENSE)
