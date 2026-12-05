@@ -75,7 +75,8 @@ class LibraryControllerIntegrationTest {
                 .apply(springSecurity())
                 .build();
 
-        User testUser = new User(UUID.randomUUID().toString(), "testuser", "test@example.com", passwordEncoder.encode("password"));
+        String email = "test-" + UUID.randomUUID() + "@example.com";
+        User testUser = new User(UUID.randomUUID().toString(), "testuser", email, passwordEncoder.encode("password"));
         userRepositoryInterface.save(testUser);
         userId = testUser.id();
 
