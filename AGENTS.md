@@ -75,7 +75,6 @@ Dependency direction: `infrastructure → application → domain`.
 
 ## Known debt
 
-- `/h2-console/**` is `permitAll()` and enabled in `application.yml`. Dev only; move it behind a `dev` profile before any public deployment.
 - Domain records carry Jackson annotations (`Game`, `Artwork`, `PlatformType`).
 - `UserService` depends directly on `JwtTokenProvider` and Spring Security's `AuthenticationManager`.
 - Dockerfile runs as root and has no `HEALTHCHECK`.

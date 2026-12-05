@@ -121,7 +121,6 @@ Game statuses: `NONE`, `WANT_TO_PLAY`, `PLAYING`, `COMPLETED`.
 
 - **Cache:** IGDB responses are cached in memory (`ConcurrentMapCacheManager`). Entries **never expire** until the application restarts.
 - **Rate limit:** outgoing IGDB calls go through a token bucket of 10 requests per second.
-- **H2 console:** enabled at `/h2-console` and publicly accessible. It is intended for **development only**; disable it before exposing the service.
 - **IGDB errors:** failures are logged and surface as empty results, not as errors.
 
 ---
