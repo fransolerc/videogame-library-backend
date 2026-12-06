@@ -11,6 +11,7 @@ Frontend lives in a separate repo (Angular 22). This repo owns the API contract:
 | Full build + tests + JaCoCo | `mvn clean verify` |
 | Run locally | `set -a && source .env && set +a && mvn spring-boot:run` |
 | Run with Docker | `docker compose up --build` |
+| Run with H2 console | `SPRING_PROFILES_ACTIVE=dev mvn spring-boot:run` |
 
 Required env vars (no defaults, the app and the tests do not start without them): `IGDB_CLIENT_ID`, `IGDB_CLIENT_SECRET`, `JWT_SECRET`. Optional: `CORS_ALLOWED_ORIGINS`.
 `JWT_SECRET` must be a single-line base64 string decoding to at least 32 bytes: `openssl rand -base64 64 | tr -d '\n'`. Never commit `.env` or real secrets.
@@ -77,7 +78,6 @@ Dependency direction: `infrastructure → application → domain`.
 
 - Domain records carry Jackson annotations (`Game`, `Artwork`, `PlatformType`).
 - `UserService` depends directly on `JwtTokenProvider` and Spring Security's `AuthenticationManager`.
-- Dockerfile runs as root and has no `HEALTHCHECK`.
 
 ## Commits
 
