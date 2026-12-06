@@ -75,6 +75,14 @@ mvn spring-boot:run
 
 The application starts at `http://localhost:8080`.
 
+To enable the H2 console (development only), activate the `dev` profile:
+
+```sh
+SPRING_PROFILES_ACTIVE=dev mvn spring-boot:run
+```
+
+The console is then available at `http://localhost:8080/h2-console`. It is disabled by default, and Docker Compose never enables it.
+
 ---
 ## Frontend
 
